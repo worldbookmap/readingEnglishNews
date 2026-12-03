@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { readingMinutes } from "@/components/ArticleCard";
+import { BookAwards } from "@/components/BookAwards";
 import { BookCover } from "@/components/BookCover";
 import { DeleteArticleButton } from "@/components/DeleteArticleButton";
 import { JumpToBlock } from "@/components/JumpToBlock";
@@ -72,6 +73,9 @@ export default async function BookPage({ params, searchParams }: PageProps<"/boo
           <div className="min-w-0">
             <h1 className="font-serif text-3xl leading-tight font-semibold tracking-tight wrap-anywhere sm:text-4xl">{b.title}</h1>
             {b.byline && <p className="mt-3 text-sm text-muted">{b.byline}</p>}
+            <div className="mt-3">
+              <BookAwards articleId={id} awards={b.awards ?? []} />
+            </div>
           </div>
         </div>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">

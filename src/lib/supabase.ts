@@ -28,11 +28,12 @@ export interface ArticleRow {
   current_page: number; // books only: the page last opened
   current_block: number; // books only: the paragraph at the top of the screen on that page
   audio_url: string | null; // BBC Learning English only: the episode's MP3 ("" = none)
+  awards: string[]; // books only: awards the book has won, labelled by the reader
 }
 
 export type ArticleSummary = Omit<ArticleRow, "blocks">;
 export const ARTICLE_SUMMARY_COLUMNS =
-  "id, source, url, title, byline, excerpt, image_url, published_at, word_count, popular_on, popular_rank, fetched_at, first_opened_at, last_opened_at, open_count, read_at, reread_at, page_count, current_page, current_block";
+  "id, source, url, title, byline, excerpt, image_url, published_at, word_count, popular_on, popular_rank, fetched_at, first_opened_at, last_opened_at, open_count, read_at, reread_at, page_count, current_page, current_block, awards";
 
 export interface BookPageRow {
   article_id: string;

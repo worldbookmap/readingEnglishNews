@@ -61,6 +61,14 @@ export async function setReread(articleId: string, reread: boolean) {
   revalidatePath(`/articles/${articleId}`);
 }
 
+// Award labels on a book (부커상, 퓰리처상, …): trimmed, deduplicated, kept short.
+export async function setBookAwards(articleId: string, awards: string[]) {
+  const clean = [...new Set(awards.map((a) => a.trim().replace(/\s+/g, " ").slice(0, 40)).filter(Boolean))].slice(0, 20);
+  const { error } = await db().from("articles").update({ awards: clean }).eq("id", articleId).eq("source", "book");
+  if (error) throw error;
+  revalidatePath("/books", "layout");
+}
+
 // Removes the article; its saved words and sentences go with it (on delete cascade).
 export async function deleteArticle(articleId: string) {
   const { data, error } = await db().from("articles").delete().eq("id", articleId).select("source, url");

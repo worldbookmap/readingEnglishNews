@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SOURCE_LABELS } from "@/lib/sources";
+import { AwardBadge } from "./AwardBadge";
 import { BookCover } from "./BookCover";
 import type { ArticleSummary } from "@/lib/supabase";
 
@@ -60,6 +61,13 @@ export function ArticleCard({
           {article.title}
         </h3>
         {isBook && article.byline && <p className="mt-0.5 text-sm text-muted">{article.byline}</p>}
+        {isBook && article.awards?.length > 0 && (
+          <div className="mt-1.5 flex flex-wrap gap-1">
+            {article.awards.map((a) => (
+              <AwardBadge key={a} award={a} />
+            ))}
+          </div>
+        )}
         {article.excerpt && <p className="mt-1 line-clamp-2 text-sm text-muted">{article.excerpt}</p>}
       </div>
       {!isBook && article.image_url && (

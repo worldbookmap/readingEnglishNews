@@ -48,7 +48,13 @@ export default async function BooksPage({ searchParams }: PageProps<"/books">) {
     .order("fetched_at", { ascending: false });
   if (error) throw error;
   const books = await fillMissingCovers((data ?? []) as ArticleSummary[]);
-  const progress = await translationProgress(books.map((b) => b.id));
+  // Award labels across the shelf, most common first, to filter by (?award=).
+  const awardCounts = new Map<string, number>();
+  for (const b of books) for (const a of b.awards ?? []) awardCounts.set(a, (awardCounts.get(a) ?? 0) + 1);
+  const awards = [...awardCounts].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0], "ko"));
+  const award = awardCounts.has(String(params.award ?? "")) ? String(params.award) : null;
+  const shown = award ? books.filter((b) => b.awards?.includes(award)) : books;
+  const progress = await translationProgress(shown.map((b) => b.id));
 
   return (
     <div>
@@ -57,9 +63,26 @@ export default async function BooksPage({ searchParams }: PageProps<"/books">) {
         <h1 className="font-serif text-3xl font-semibold tracking-tight sm:text-4xl">책</h1>
       </div>
 
-      {books.length > 0 && (
+      {awards.length > 0 && (
+        <div className="mb-4 flex flex-wrap gap-1">
+          {[[null, books.length] as const, ...awards].map(([a, n]) => (
+            <Link
+              key={a ?? ""}
+              href={a ? `/books?award=${encodeURIComponent(a)}` : "/books"}
+              scroll={false}
+              className={`rounded-full px-3 py-1.5 text-sm transition-colors ${
+                a === award ? "bg-ink text-paper" : "border border-line bg-card text-muted hover:text-ink"
+              }`}
+            >
+              {a ? `🏆 ${a}` : "전체"} <span className="tabular-nums opacity-60">{n}</span>
+            </Link>
+          ))}
+        </div>
+      )}
+
+      {shown.length > 0 && (
         <div className="grid gap-3 lg:grid-cols-2">
-          {books.map((b) => (
+          {shown.map((b) => (
             <ArticleCard key={b.id} article={b} showRank={false} translation={progress.get(b.id)} />
           ))}
         </div>
