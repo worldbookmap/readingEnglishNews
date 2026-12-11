@@ -81,3 +81,18 @@ export const PaletteIcon = (props: SVGProps<SVGSVGElement>) => (
     <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
   </Icon>
 );
+
+export const MenuIcon = (props: SVGProps<SVGSVGElement>) => (
+  <Icon {...props}>
+    <path d="M4 6h16" />
+    <path d="M4 12h16" />
+    <path d="M4 18h16" />
+  </Icon>
+);
+
+export const CloseIcon = (props: SVGProps<SVGSVGElement>) => (
+  <Icon {...props}>
+    <path d="M18 6 6 18" />
+    <path d="m6 6 12 12" />
+  </Icon>
+);

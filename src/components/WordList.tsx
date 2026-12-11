@@ -48,7 +48,7 @@ export function WordList({ words }: { words: WordWithArticle[] }) {
 
   if (!words.length) {
     return (
-      <p className="rounded-xl border border-dashed border-line p-8 text-center text-muted">
+      <p className="empty">
         아직 저장한 단어가 없어요. 기사를 읽다가 모르는 단어를 눌러보세요.
       </p>
     );
@@ -61,17 +61,17 @@ export function WordList({ words }: { words: WordWithArticle[] }) {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="단어나 기사 제목 검색"
-          className="min-w-0 flex-1 rounded-full border border-line bg-card px-4 py-2 text-sm outline-none focus:border-ink/40"
+          className="field flex-1"
         />
         <select
           value={sort}
           onChange={(e) => setSort(e.target.value as Sort)}
-          className="rounded-full border border-line bg-card px-3 py-2 text-sm"
+          className="field px-3"
         >
           <option value="recent">최근 저장순</option>
           <option value="alpha">알파벳순</option>
         </select>
-        <label className="flex items-center gap-2 rounded-full border border-line bg-card px-3 py-2 text-sm">
+        <label className="flex h-10 items-center gap-2 rounded-md border border-line px-3 text-sm">
           <input type="checkbox" checked={hideDefs} onChange={(e) => setHideDefs(e.target.checked)} />뜻 가리기
         </label>
         <VoicePicker />
@@ -91,10 +91,10 @@ function WordCard({ entry, hideDef }: { entry: Entry; hideDef: boolean }) {
   const showDef = !hideDef || revealed;
 
   return (
-    <li className="min-w-0 rounded-xl border border-line bg-card p-4">
+    <li className="card min-w-0 p-5 sm:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <div className="flex min-w-0 flex-wrap items-baseline gap-x-2">
-          <span className="font-serif text-xl font-semibold wrap-anywhere">{entry.word}</span>
+          <span className="font-serif text-xl font-medium wrap-anywhere">{entry.word}</span>
           {entry.phonetic && <span className="text-xs text-muted">{entry.phonetic}</span>}
           <SpeakButton text={entry.word} />
         </div>
@@ -113,9 +113,9 @@ function WordCard({ entry, hideDef }: { entry: Entry; hideDef: boolean }) {
 
       {entry.definition &&
         (showDef ? (
-          <p className="mt-1 whitespace-pre-line text-sm text-ink/80">{entry.definition}</p>
+          <p className="mt-1 whitespace-pre-line text-sm leading-relaxed text-body">{entry.definition}</p>
         ) : (
-          <button type="button" onClick={() => setRevealed(true)} className="mt-1 text-sm text-accent">
+          <button type="button" onClick={() => setRevealed(true)} className="mt-1 text-sm underline underline-offset-4">
             뜻 보기
           </button>
         ))}
@@ -140,7 +140,7 @@ function Occurrence({ occurrence: o, word }: { occurrence: WordWithArticle; word
     });
 
   return (
-    <li className="rounded-lg bg-paper px-3 py-2">
+    <li className="rounded-md bg-paper px-4 py-3">
       {o.context && <p className="font-serif text-sm leading-relaxed">{highlight(o.context, word)}</p>}
       {editing ? (
         <div className="mt-2 flex gap-2">
@@ -150,14 +150,14 @@ function Occurrence({ occurrence: o, word }: { occurrence: WordWithArticle; word
             onChange={(e) => setNote(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && saveNote()}
             placeholder="메모 (뜻, 쓰임새 등)"
-            className="min-w-0 flex-1 rounded-lg border border-line bg-card px-3 py-1.5 text-sm outline-none focus:border-ink/40"
+            className="field flex-1"
           />
-          <button type="button" disabled={pending} onClick={saveNote} className="rounded-lg bg-ink px-3 py-1.5 text-sm text-paper disabled:opacity-50">
+          <button type="button" disabled={pending} onClick={saveNote} className="btn btn-primary">
             저장
           </button>
         </div>
       ) : (
-        o.note && <p className="mt-1.5 border-l-2 border-accent pl-3 text-sm text-ink/80">{o.note}</p>
+        o.note && <p className="mt-1.5 border-l-2 border-muted pl-3 text-sm text-body">{o.note}</p>
       )}
       <div className="mt-1.5 flex items-center justify-between gap-2 text-xs text-muted">
         <Link href={`/articles/${o.article.id}`} className="min-w-0 truncate hover:text-ink hover:underline">
@@ -174,7 +174,7 @@ function Occurrence({ occurrence: o, word }: { occurrence: WordWithArticle; word
             type="button"
             disabled={pending}
             onClick={() => start(() => removeWord(o.id))}
-            className="hover:text-accent"
+            className="hover:text-error"
             aria-label="삭제"
           >
             삭제
@@ -189,7 +189,7 @@ export function highlight(sentence: string, word: string) {
   const re = new RegExp(`(\\b${word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\w*)`, "i");
   return sentence.split(re).map((part, i) =>
     i % 2 === 1 ? (
-      <mark key={i} className="rounded bg-word-mark px-0.5 text-ink">
+      <mark key={i} className="rounded-xs bg-word-mark px-0.5 text-ink">
         {part}
       </mark>
     ) : (

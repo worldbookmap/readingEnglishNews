@@ -19,7 +19,7 @@ const close = () => {
 };
 
 const linkClass = "text-muted underline-offset-4 hover:text-ink hover:underline";
-const buttonClass = "rounded-full border border-line px-4 py-1.5 text-muted hover:border-ink/40 hover:text-ink";
+const buttonClass = "btn btn-secondary";
 
 // Today's meditation, then the newest BBC Learning English programme (whichever exist).
 export function DailyReadingOverlay({ reading, programme }: { reading: DailyReading | null; programme: DailyProgramme | null }) {
@@ -50,13 +50,13 @@ export function DailyReadingOverlay({ reading, programme }: { reading: DailyRead
   return (
     <div
       onClick={(e) => e.target === e.currentTarget && close()}
-      className="daily-reading fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-[2px] sm:p-8"
+      className="daily-reading fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-[2px] sm:p-8"
     >
       <article
         role="dialog"
         aria-modal="true"
         aria-label={page === "reading" ? `${reading!.date} ${reading!.title}` : programme!.title}
-        className="flex max-h-full w-full max-w-xl flex-col overflow-hidden rounded-2xl bg-card shadow-2xl"
+        className="flex max-h-full w-full max-w-xl flex-col overflow-hidden rounded-xl bg-paper"
       >
         {/* A new key per page starts it scrolled to the top. */}
         <div key={page} className="overflow-y-auto px-6 py-8 sm:px-10 sm:py-10">
@@ -104,16 +104,16 @@ export function DailyReadingOverlay({ reading, programme }: { reading: DailyRead
 function Meditation({ reading }: { reading: DailyReading }) {
   return (
     <>
-      <p className="text-xs font-semibold uppercase tracking-[0.15em] text-accent">The Daily Stoic · {reading.date}</p>
-      <h2 className="mt-2 font-serif text-2xl leading-tight font-semibold tracking-tight sm:text-3xl">{reading.title}</h2>
-      <div className="mt-6 space-y-4 font-serif text-[1.075rem] leading-relaxed">
+      <p className="label">The Daily Stoic · {reading.date}</p>
+      <h2 className="mt-2 headline text-display-sm sm:text-display-md">{reading.title}</h2>
+      <div className="mt-6 space-y-4 font-serif text-[1.075rem] leading-relaxed text-body">
         {reading.blocks.map((b, i) =>
           b.kind === "source" ? (
             <p key={i} className="text-right text-sm text-muted">
               {b.text}
             </p>
           ) : b.kind === "quote" ? (
-            <blockquote key={i} className="border-l-2 border-accent/60 pl-4 italic">
+            <blockquote key={i} className="border-l-2 border-accent pl-4 italic">
               {b.text}
             </blockquote>
           ) : (
@@ -128,10 +128,10 @@ function Meditation({ reading }: { reading: DailyReading }) {
 function Programme({ programme }: { programme: DailyProgramme }) {
   return (
     <>
-      <p className="text-xs font-semibold uppercase tracking-[0.15em] text-accent">
+      <p className="label">
         BBC Learning English{programme.series ? ` · ${programme.series}` : ""}
       </p>
-      <h2 className="mt-2 font-serif text-2xl leading-tight font-semibold tracking-tight sm:text-3xl">{programme.title}</h2>
+      <h2 className="mt-2 headline text-display-sm sm:text-display-md">{programme.title}</h2>
       {programme.audioUrl ? (
         <audio controls preload="none" src={programme.audioUrl} className="mt-4 w-full" />
       ) : (
@@ -139,10 +139,10 @@ function Programme({ programme }: { programme: DailyProgramme }) {
           BBC에서 듣기 ↗
         </a>
       )}
-      <div className="mt-6 space-y-4 font-serif text-[1.075rem] leading-relaxed">
+      <div className="mt-6 space-y-4 font-serif text-[1.075rem] leading-relaxed text-body">
         {programme.blocks.map((b, i) =>
           b.type === "img" ? null : b.type === "h" ? (
-            <h3 key={i} className="pt-2 font-sans text-xs font-semibold uppercase tracking-[0.15em] text-muted">
+            <h3 key={i} className="pt-2 font-sans label">
               {b.text}
             </h3>
           ) : b.type === "li" ? (

@@ -59,8 +59,8 @@ export default async function BooksPage({ searchParams }: PageProps<"/books">) {
   return (
     <div>
       <div className="mb-8">
-        <p className="text-sm text-muted">{books.length ? `${books.length}권` : "아직 책이 없어요"}</p>
-        <h1 className="font-serif text-3xl font-semibold tracking-tight sm:text-4xl">책</h1>
+        <p className="mb-2 text-sm text-muted">{books.length ? `${books.length}권` : "아직 책이 없어요"}</p>
+        <h1 className="headline text-display-md md:text-display-lg">책</h1>
       </div>
 
       {awards.length > 0 && (
@@ -70,11 +70,10 @@ export default async function BooksPage({ searchParams }: PageProps<"/books">) {
               key={a ?? ""}
               href={a ? `/books?award=${encodeURIComponent(a)}` : "/books"}
               scroll={false}
-              className={`rounded-full px-3 py-1.5 text-sm transition-colors ${
-                a === award ? "bg-ink text-paper" : "border border-line bg-card text-muted hover:text-ink"
-              }`}
+              aria-current={a === award ? "true" : undefined}
+              className="tab"
             >
-              {a ? `🏆 ${a}` : "전체"} <span className="tabular-nums opacity-60">{n}</span>
+              {a ? `🏆 ${a}` : "전체"} <span className="font-normal text-muted tabular-nums">{n}</span>
             </Link>
           ))}
         </div>
@@ -88,17 +87,16 @@ export default async function BooksPage({ searchParams }: PageProps<"/books">) {
         </div>
       )}
 
-      <section className="mt-14" id="search">
-        <h2 className="mb-1 font-serif text-xl font-semibold">공개된 책 가져오기</h2>
+      <section className="mt-16 md:mt-24" id="search">
+        <h2 className="mb-3 headline text-display-sm">공개된 책 가져오기</h2>
         <div className="mb-3 flex flex-wrap gap-1">
           {PUBLIC_SOURCES.map((s) => (
             <Link
               key={s.id}
               href={`/books?src=${s.id}${q ? `&q=${encodeURIComponent(q)}` : ""}#search`}
               scroll={false}
-              className={`rounded-full px-3 py-1.5 text-sm transition-colors ${
-                s.id === src.id ? "bg-ink text-paper" : "border border-line bg-card text-muted hover:text-ink"
-              }`}
+              aria-current={s.id === src.id ? "true" : undefined}
+              className="tab"
             >
               {s.label}
             </Link>
@@ -116,9 +114,9 @@ export default async function BooksPage({ searchParams }: PageProps<"/books">) {
             name="q"
             defaultValue={q}
             placeholder={`제목이나 지은이 (예: ${src.example})`}
-            className="min-w-0 flex-1 rounded-full border border-line bg-card px-4 py-2 text-sm outline-none focus:border-ink/40"
+            className="field flex-1"
           />
-          <button type="submit" className="shrink-0 rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper hover:opacity-90">
+          <button type="submit" className="btn btn-primary">
             검색
           </button>
         </form>
@@ -127,10 +125,10 @@ export default async function BooksPage({ searchParams }: PageProps<"/books">) {
         </Suspense>
       </section>
 
-      <section className="mt-14">
-        <h2 className="mb-1 font-serif text-xl font-semibold">직접 입력</h2>
+      <section className="mt-16 md:mt-24">
+        <h2 className="mb-3 headline text-display-sm">직접 입력</h2>
         <p className="mb-4 text-sm text-muted">갖고 있는 책이나 글을 붙여넣거나 .txt · .epub · .pdf 파일을 불러오면 페이지로 나눠서 기사처럼 읽을 수 있어요.</p>
-        <div className="rounded-2xl border border-line bg-card p-4 sm:p-5">
+        <div className="card p-5 sm:p-8">
           <AddBookForm />
         </div>
       </section>
@@ -148,7 +146,7 @@ async function PublicBookResults({
   importedUrls: Set<string>;
 }) {
   if (source === "archive" && !query) {
-    return <p className="rounded-xl border border-dashed border-line p-6 text-center text-sm text-muted">읽고 싶은 책의 제목이나 지은이를 검색해보세요.</p>;
+    return <p className="empty">읽고 싶은 책의 제목이나 지은이를 검색해보세요.</p>;
   }
   let results;
   try {
@@ -159,21 +157,21 @@ async function PublicBookResults({
           ? await searchStandardEbooks(query)
           : await searchPublicBooks(query);
   } catch {
-    return <p className="rounded-xl border border-dashed border-line p-6 text-center text-sm text-muted">검색하지 못했어요. 잠시 후 다시 시도해주세요.</p>;
+    return <p className="empty">검색하지 못했어요. 잠시 후 다시 시도해주세요.</p>;
   }
   if (!results.length) {
-    return <p className="rounded-xl border border-dashed border-line p-6 text-center text-sm text-muted">찾는 책이 없어요.</p>;
+    return <p className="empty">찾는 책이 없어요.</p>;
   }
   return (
     <div>
-      {!query && <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.15em] text-muted">많이 읽는 책</h3>}
+      {!query && <h3 className="mb-3 label">많이 읽는 책</h3>}
       <ul className="grid gap-3 lg:grid-cols-2">
         {results.map((b) => (
-          <li key={b.id} className="flex gap-3 rounded-xl border border-line bg-card p-3">
+          <li key={b.id} className="tile flex gap-4 p-5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={b.coverUrl} alt="" loading="lazy" className="h-20 w-14 shrink-0 rounded bg-line object-cover" />
+            <img src={b.coverUrl} alt="" loading="lazy" className="h-20 w-14 shrink-0 rounded-xs bg-line object-cover" />
             <div className="min-w-0 flex-1">
-              <p className="font-serif leading-snug font-semibold wrap-anywhere">{b.title}</p>
+              <p className="leading-snug font-medium wrap-anywhere">{b.title}</p>
               {(b.author || b.year) && (
                 <p className="mt-0.5 truncate text-sm text-muted">{[b.author, b.year].filter(Boolean).join(" · ")}</p>
               )}

@@ -38,7 +38,7 @@ export function RefreshStudyWordsButton({ lastImported }: { lastImported: string
         }
         aria-label={pending ? "불러오는 중" : "새로 불러오기"}
         title="새로 불러오기"
-        className="flex size-9 shrink-0 items-center justify-center rounded-full border border-line bg-card text-muted transition-colors hover:border-ink/40 hover:text-ink disabled:opacity-60"
+        className="btn-icon"
       >
         <RefreshIcon className={pending ? "animate-spin" : undefined} />
       </button>

@@ -34,7 +34,7 @@ export default async function ArticlePage({ params, searchParams }: PageProps<"/
       <MarkOpened articleId={a.id} />
       <header className="mb-8 border-b border-line pb-6">
         <div className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
-          <span className="font-semibold uppercase tracking-wide text-accent">{SOURCE_LABELS[a.source]}</span>
+          <span className="label">{SOURCE_LABELS[a.source]}</span>
           {a.source !== "custom" && (
             <>
               <span>·</span>
@@ -52,7 +52,7 @@ export default async function ArticlePage({ params, searchParams }: PageProps<"/
             {a.word_count ? `${a.word_count.toLocaleString()} words, ${readingMinutes(a.word_count)}분` : "본문 없음"}
           </span>
         </div>
-        <h1 className="font-serif text-3xl leading-tight font-semibold tracking-tight wrap-anywhere sm:text-4xl">{a.title}</h1>
+        <h1 className="headline text-display-md md:text-display-lg">{a.title}</h1>
         {a.byline && <p className="mt-3 text-sm text-muted">{a.byline}</p>}
         {audioUrl && <audio controls preload="none" src={audioUrl} className="mt-4 w-full" />}
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">

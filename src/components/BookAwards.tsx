@@ -46,7 +46,7 @@ export function BookAwards({ articleId, awards }: { articleId: string; awards: s
         <button
           type="button"
           onClick={() => setEditing(true)}
-          className="rounded-full border border-dashed border-line px-2 py-0.5 text-[11px] text-muted hover:border-ink/40 hover:text-ink"
+          className="rounded-full border border-line px-2.5 py-0.5 text-xs text-muted"
         >
           {list.length ? "수상 편집" : "+ 수상 내역"}
         </button>
@@ -56,7 +56,7 @@ export function BookAwards({ articleId, awards }: { articleId: string; awards: s
 
   const unused = SUGGESTIONS.filter((s) => !list.includes(s));
   return (
-    <div className={`rounded-xl border border-line bg-card p-3 ${pending ? "opacity-80" : ""}`}>
+    <div className={`card p-4 ${pending ? "opacity-80" : ""}`}>
       {list.length > 0 && (
         <div className="mb-3 flex flex-wrap gap-1.5">
           {list.map((a) => (
@@ -65,7 +65,7 @@ export function BookAwards({ articleId, awards }: { articleId: string; awards: s
                 type="button"
                 onClick={() => save(list.filter((x) => x !== a))}
                 aria-label={`${a} 빼기`}
-                className="-mr-0.5 ml-0.5 rounded-full px-1 leading-none hover:bg-accent hover:text-white"
+                className="-mr-1 ml-0.5 rounded-full px-1 leading-none text-muted"
               >
                 ×
               </button>
@@ -86,15 +86,15 @@ export function BookAwards({ articleId, awards }: { articleId: string; awards: s
           onChange={(e) => setDraft(e.target.value)}
           maxLength={40}
           placeholder="상 이름 (예: 부커상 2019)"
-          className="min-w-0 flex-1 rounded-full border border-line bg-paper px-3 py-1.5 text-sm outline-none focus:border-ink/40"
+          className="field flex-1"
         />
-        <button type="submit" className="shrink-0 rounded-full bg-ink px-3 py-1.5 text-sm font-medium text-paper hover:opacity-90">
+        <button type="submit" className="btn btn-primary">
           추가
         </button>
         <button
           type="button"
           onClick={() => setEditing(false)}
-          className="shrink-0 rounded-full border border-line px-3 py-1.5 text-sm text-muted hover:text-ink"
+          className="btn btn-secondary"
         >
           완료
         </button>
@@ -106,7 +106,7 @@ export function BookAwards({ articleId, awards }: { articleId: string; awards: s
               key={s}
               type="button"
               onClick={() => add(s)}
-              className="rounded-full border border-line px-2 py-0.5 text-[11px] text-muted hover:border-ink/40 hover:text-ink"
+              className="rounded-full border border-line bg-paper px-2.5 py-0.5 text-xs text-body"
             >
               + {s}
             </button>

@@ -23,9 +23,7 @@ export function RereadToggle({ articleId, rereadAt }: { articleId: string; rerea
       aria-pressed={on}
       aria-label={on ? "다시 읽기 취소" : "다시 읽기로 표시"}
       title={on ? "다시 읽기 취소" : "다시 읽기로 표시"}
-      className={`shrink-0 rounded-full p-2 transition-colors disabled:opacity-70 ${
-        on ? "bg-accent text-white hover:opacity-90" : "border border-line bg-card text-muted hover:border-ink/40 hover:text-ink"
-      }`}
+      className="btn-icon"
     >
       <BookmarkIcon fill={on ? "currentColor" : "none"} />
     </button>

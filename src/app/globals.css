@@ -1,29 +1,39 @@
 @import "tailwindcss";
 
+/* Design tokens from DESIGN.md: cream canvas, coral, dark surfaces. Components use the
+   names below, never hex, so every theme in ThemePicker can swap them. */
 :root,
 [data-theme] {
-  --paper: #faf8f3;
-  --card: #ffffff;
-  --ink: #1d1b18;
-  --muted: #6f6a62;
-  --line: #e6e1d6;
-  --accent: #b4441f;
-  --accent-soft: #f6e3d9;
-  --word-mark: #fbe7a1;
-  --sentence-mark: #dcebf7;
+  --paper: #faf9f5; /* canvas */
+  --card: #efe9de; /* surface-card */
+  --strong: #e8e0d2; /* surface-cream-strong */
+  --ink: #141413;
+  --body: #3d3d3a;
+  --muted: #6c6a64;
+  --line: #e6dfd8; /* hairline */
+  --accent: #cc785c; /* primary */
+  --accent-active: #a9583e;
+  --accent-disabled: #e6dfd8;
+  --on-accent: #ffffff;
+  --error: #c64545;
+  --accent-soft: color-mix(in srgb, var(--accent) 20%, var(--paper));
+  --word-mark: #f7dfb9; /* accent-amber, tinted */
+  --sentence-mark: #d9ebe3; /* accent-teal, tinted */
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --paper: #161513;
-    --card: #1f1d1a;
-    --ink: #ece8e0;
-    --muted: #9c968c;
+    --paper: #181715;
+    --card: #252320;
+    --strong: #34312c;
+    --ink: #faf9f5;
+    --body: #dedbd3;
+    --muted: #a09d96;
     --line: #34312c;
-    --accent: #ec8a62;
-    --accent-soft: #3a261c;
-    --word-mark: #5a4a12;
-    --sentence-mark: #1d3446;
+    --accent-disabled: #34312c;
+    --error: #e58080;
+    --word-mark: #5c4420;
+    --sentence-mark: #24443d;
   }
 }
 
@@ -31,74 +41,293 @@
    "cream" is the light palette above. */
 [data-theme="white"] {
   --paper: #ffffff;
-  --line: #e7e5e0;
+  --card: #f5f0e8;
 }
 [data-theme="sepia"] {
   --paper: #f4ecd8;
-  --card: #fbf6e9;
+  --card: #e9dfc5;
+  --strong: #dfd2b2;
   --muted: #655a47;
-  --line: #e0d4b8;
-  --accent: #a83c18;
-  --accent-soft: #efd9c4;
-  --word-mark: #f6d873;
-  --sentence-mark: #d3e2dc;
+  --line: #ddd0b2;
+  --accent-disabled: #ddd0b2;
+  --word-mark: #f3d08f;
+  --sentence-mark: #cfe0d2;
 }
 [data-theme="sage"] {
   --paper: #e6efe3;
-  --card: #f4f8f2;
-  --muted: #586256;
-  --line: #cfdccb;
-  --accent: #a83c18;
-  --accent-soft: #f5dccf;
-  --word-mark: #f8df86;
-  --sentence-mark: #c5dfea;
+  --card: #d8e4d4;
+  --strong: #c9d8c4;
+  --muted: #536050;
+  --line: #cbd9c6;
+  --accent-disabled: #cbd9c6;
+  --sentence-mark: #bddfd6;
 }
 [data-theme="sky"] {
   --paper: #e3edf5;
-  --card: #f3f7fb;
-  --muted: #56626e;
-  --line: #cbd9e5;
-  --accent: #a83c18;
-  --accent-soft: #f6ddd1;
-  --word-mark: #f9e28a;
-  --sentence-mark: #bcd8ef;
+  --card: #d3e0eb;
+  --strong: #c3d3e1;
+  --muted: #515e6a;
+  --line: #c6d5e2;
+  --accent-disabled: #c6d5e2;
+  --sentence-mark: #bcded9;
 }
 [data-theme="night"],
-[data-theme="black"] {
+[data-theme="black"],
+[data-theme="panel"] {
   color-scheme: dark;
-  --paper: #161513;
-  --card: #1f1d1a;
-  --ink: #ece8e0;
-  --muted: #9c968c;
+  --paper: #181715; /* surface-dark */
+  --card: #252320; /* surface-dark-elevated */
+  --strong: #34312c;
+  --ink: #faf9f5; /* on-dark */
+  --body: #dedbd3;
+  --muted: #a09d96; /* on-dark-soft */
   --line: #34312c;
-  --accent: #ec8a62;
-  --accent-soft: #3a261c;
-  --word-mark: #5a4a12;
-  --sentence-mark: #1d3446;
+  --accent-disabled: #34312c;
+  --error: #e58080;
+  --word-mark: #5c4420;
+  --sentence-mark: #24443d;
 }
 [data-theme="black"] {
   --paper: #000000;
-  --card: #141414;
-  --line: #2b2b2b;
+  --card: #181715;
+  --line: #2b2926;
+}
+/* Not a choice in the picker: the dark product surface (reader popups, toasts, footer),
+   set on the element itself so it stays dark on every background. */
+[data-theme="panel"] {
+  color: var(--ink);
+  background: var(--paper);
 }
 
 @theme inline {
   --color-paper: var(--paper);
   --color-card: var(--card);
+  --color-strong: var(--strong);
   --color-ink: var(--ink);
+  --color-body: var(--body);
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-error: var(--error);
   --color-word-mark: var(--word-mark);
   --color-sentence-mark: var(--sentence-mark);
-  --font-sans: var(--font-ui);
-  --font-serif: var(--font-reading);
+
+  /* Display headlines, interface, and the English being read. Korean has no glyphs in the
+     first two, so headlines fall through to a Korean serif. */
+  --font-display: var(--font-headline), var(--font-headline-ko), "Times New Roman", serif;
+  --font-sans: var(--font-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: var(--font-reading), var(--font-headline-ko), serif;
+}
+
+@theme {
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  --text-display-lg: 48px;
+  --text-display-lg--line-height: 1.1;
+  --text-display-lg--letter-spacing: -0.02em;
+  --text-display-md: 36px;
+  --text-display-md--line-height: 1.15;
+  --text-display-md--letter-spacing: -0.02em;
+  --text-display-sm: 28px;
+  --text-display-sm--line-height: 1.2;
+  --text-display-sm--letter-spacing: -0.02em;
+  --text-title-md: 18px;
+  --text-title-md--line-height: 1.4;
+  --text-title-md--font-weight: 500;
 }
 
 body {
   background: var(--paper);
   color: var(--ink);
+}
+
+/* DESIGN.md components shared across pages. In the components layer, so a utility on the
+   element (width, padding) still wins. */
+@layer components {
+  /* Cormorant Garamond at 500 stands in for Copernicus at 400; never bolder. */
+  .headline {
+    font-family: var(--font-headline), var(--font-headline-ko), "Times New Roman", serif;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  .label {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .btn {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    padding: 0 20px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    transition: background-color 120ms ease;
+  }
+  .btn-sm {
+    height: 32px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .btn-primary:active {
+    background: var(--accent-active);
+  }
+  .btn-primary:disabled {
+    background: var(--accent-disabled);
+    color: var(--muted);
+  }
+  .btn-secondary {
+    background: var(--paper);
+    border-color: var(--line);
+    color: var(--ink);
+  }
+  /* Tighter, so a popup's two save buttons share a row on a phone. */
+  [data-theme="panel"] .btn:not(.btn-text) {
+    padding: 0 12px;
+  }
+  [data-theme="panel"] .btn-secondary {
+    background: var(--card);
+  }
+  .btn-secondary:active {
+    background: var(--strong);
+  }
+  .btn-secondary:disabled {
+    color: var(--muted);
+  }
+  .btn-text {
+    padding: 0 8px;
+    color: var(--ink);
+  }
+  .btn-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--line);
+    border-radius: 9999px;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .btn-icon:active {
+    background: var(--strong);
+  }
+  .btn-icon[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .btn-icon:disabled {
+    opacity: 0.6;
+  }
+
+  /* 16px text also keeps iOS from zooming in on focus. */
+  .field {
+    min-width: 0;
+    min-height: 40px;
+    padding: 7px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    outline: none;
+  }
+  [data-theme="panel"] .field {
+    background: var(--card);
+  }
+  .field::placeholder {
+    color: var(--muted);
+  }
+  .field:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent);
+  }
+
+  .tab {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: nowrap;
+    color: var(--muted);
+  }
+  .tab[aria-current],
+  .tab[aria-pressed="true"] {
+    background: var(--card);
+    color: var(--ink);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 10px;
+    border-radius: 9999px;
+    background: var(--strong);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  /* Content cards are a block of darker cream; tiles are canvas with a hairline. */
+  .card {
+    border-radius: 12px;
+    background: var(--card);
+  }
+  .tile {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--paper);
+  }
+  .empty {
+    padding: 32px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .text-link {
+    color: var(--accent);
+    text-underline-offset: 4px;
+  }
+  .text-link:active {
+    text-decoration: underline;
+  }
+}
+
+:where(a, button, summary, select):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 /* Reader: words are clickable, sentences highlightable. */
@@ -118,7 +347,7 @@ body {
 }
 .reader .w.active {
   background: var(--accent);
-  color: var(--paper);
+  color: var(--on-accent);
 }
 .reader .s.saved {
   background: var(--sentence-mark);

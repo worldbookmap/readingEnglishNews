@@ -63,7 +63,7 @@ export function AddBookForm() {
     }
   };
 
-  const input = "w-full rounded-lg border border-line bg-paper px-3 py-2 text-sm outline-none focus:border-ink/40";
+  const input = "field w-full";
   return (
     <form action={action} onSubmit={submit} className="space-y-3">
       <div className="grid gap-3 sm:grid-cols-2">
@@ -152,7 +152,7 @@ function SubmitButton({ busy, disabled }: { busy: boolean; disabled: boolean }) 
     <button
       type="submit"
       disabled={pending || disabled}
-      className="shrink-0 rounded-full bg-accent px-5 py-2 text-sm font-medium text-white disabled:opacity-50"
+      className="btn btn-primary"
     >
       {pending ? "저장 중…" : "책 저장"}
     </button>

@@ -70,8 +70,8 @@ export default async function Home({ searchParams }: PageProps<"/">) {
       {(reading || programme) && <DailyReadingOverlay reading={reading} programme={programme} />}
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-sm text-muted">{latest ? dayLabel(latest) : "아직 기사가 없어요"}</p>
-          <h1 className="font-serif text-3xl font-semibold tracking-tight sm:text-4xl">어제의 인기 기사</h1>
+          <p className="mb-2 text-sm text-muted">{latest ? dayLabel(latest) : "아직 기사가 없어요"}</p>
+          <h1 className="headline text-display-md md:text-display-lg">어제의 인기 기사</h1>
         </div>
         <FetchNowButton />
       </div>
@@ -79,16 +79,16 @@ export default async function Home({ searchParams }: PageProps<"/">) {
       <AddArticleForm error={params.addError === "1"} />
 
       {!latest && (
-        <p className="rounded-xl border border-dashed border-line p-8 text-center text-muted">
+        <p className="empty">
           매일 아침 7시에 자동으로 불러와요. 지금 바로 받으려면 &lsquo;지금 불러오기&rsquo;를 눌러주세요.
         </p>
       )}
 
       {latest && <DayGroup articles={articles.filter((a) => a.popular_on === latest)} />}
 
-      <section className="mt-14">
+      <section className="mt-16 md:mt-24">
         <div className="mb-4 flex items-baseline justify-between gap-4">
-          <h2 className="font-serif text-xl font-semibold">책</h2>
+          <h2 className="headline text-display-sm">책</h2>
           <Link href="/books" className="text-sm text-muted underline-offset-4 hover:text-ink hover:underline">
             {books.length > BOOKS_SHOWN ? "모든 책 보기 ›" : "책 추가 ›"}
           </Link>
@@ -102,7 +102,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
         ) : (
           <Link
             href="/books"
-            className="block rounded-xl border border-dashed border-line p-6 text-center text-sm text-muted hover:border-ink/40 hover:text-ink"
+            className="empty block"
           >
             책을 직접 입력하거나 공개된 책을 검색해서 가져와 읽어보세요.
           </Link>
@@ -110,8 +110,8 @@ export default async function Home({ searchParams }: PageProps<"/">) {
       </section>
 
       {added.length > 0 && (
-        <section className="mt-14">
-          <h2 className="mb-4 font-serif text-xl font-semibold">직접 추가한 기사</h2>
+        <section className="mt-16 md:mt-24">
+          <h2 className="mb-5 headline text-display-sm">직접 추가한 기사</h2>
           <div className="grid gap-3 lg:grid-cols-2">
             {added.map((a) => (
               <ArticleCard key={a.id} article={a} showRank={false} />
@@ -122,7 +122,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
               <Link
                 href={`/?added=${addedLimit + ADDED_STEP}`}
                 scroll={false}
-                className="inline-block rounded-full border border-line bg-card px-5 py-2 text-sm text-muted transition-colors hover:border-ink/40 hover:text-ink"
+                className="btn btn-secondary"
               >
                 불러오기
               </Link>
@@ -132,12 +132,12 @@ export default async function Home({ searchParams }: PageProps<"/">) {
       )}
 
       {older.length > 0 && (
-        <section className="mt-14">
-          <h2 className="mb-4 font-serif text-xl font-semibold">지난 인기 기사</h2>
+        <section className="mt-16 md:mt-24">
+          <h2 className="mb-5 headline text-display-sm">지난 인기 기사</h2>
           <div className="space-y-3">
             {older.map((day) => (
-              <details key={day} className="group rounded-xl border border-line bg-card">
-                <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3">
+              <details key={day} className="tile group">
+                <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-4">
                   <span className="font-medium">{dayLabel(day)}</span>
                   <span className="text-sm text-muted">
                     {articles.filter((a) => a.popular_on === day).length}개
@@ -164,7 +164,7 @@ function DayGroup({ articles }: { articles: ArticleSummary[] }) {
         if (!list.length) return null;
         return (
           <section key={s}>
-            <h2 className="mb-3 text-xs font-semibold uppercase tracking-[0.15em] text-muted">{SOURCE_LABELS[s]}</h2>
+            <h2 className="mb-3 label">{SOURCE_LABELS[s]}</h2>
             <div className="space-y-3">
               {list.map((a) => (
                 <ArticleCard key={a.id} article={a} />

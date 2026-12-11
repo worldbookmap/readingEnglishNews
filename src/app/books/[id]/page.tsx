@@ -58,7 +58,7 @@ export default async function BookPage({ params, searchParams }: PageProps<"/boo
       {/* data-mdtr-skip keeps the 번역 노트 extension to the book text itself. */}
       <header data-mdtr-skip="" className="mb-8 border-b border-line pb-6">
         <div className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
-          <span className="font-semibold uppercase tracking-wide text-accent">책</span>
+          <span className="label">책</span>
           <span>·</span>
           <span>
             {b.word_count.toLocaleString()} words, {b.page_count}페이지
@@ -71,7 +71,7 @@ export default async function BookPage({ params, searchParams }: PageProps<"/boo
         <div className="flex items-start gap-4 sm:gap-5">
           <BookCover src={b.image_url} title={b.title} className="h-30 w-20 sm:h-36 sm:w-24" />
           <div className="min-w-0">
-            <h1 className="font-serif text-3xl leading-tight font-semibold tracking-tight wrap-anywhere sm:text-4xl">{b.title}</h1>
+            <h1 className="headline text-display-md md:text-display-lg">{b.title}</h1>
             {b.byline && <p className="mt-3 text-sm text-muted">{b.byline}</p>}
             <div className="mt-3">
               <BookAwards articleId={id} awards={b.awards ?? []} />
@@ -134,7 +134,7 @@ export default async function BookPage({ params, searchParams }: PageProps<"/boo
           )}
         </>
       ) : (
-        <p data-mdtr-skip="" className="rounded-xl border border-dashed border-line p-8 text-center text-muted">이 페이지를 찾을 수 없어요.</p>
+        <p data-mdtr-skip="" className="empty">이 페이지를 찾을 수 없어요.</p>
       )}
 
       <div data-mdtr-skip="" className="mt-10 space-y-6 border-t border-line pt-6">

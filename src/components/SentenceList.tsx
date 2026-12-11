@@ -13,7 +13,7 @@ export type SentenceWithArticle = SavedSentenceRow & { article: { id: string; ti
 export function SentenceList({ sentences }: { sentences: SentenceWithArticle[] }) {
   if (!sentences.length) {
     return (
-      <p className="rounded-xl border border-dashed border-line p-8 text-center text-muted">
+      <p className="empty">
         아직 저장한 문장이 없어요. 기사에서 단어를 누른 뒤 &lsquo;이 문장 저장&rsquo;을 누르거나, 문장을 드래그해서 저장해보세요.
       </p>
     );
@@ -34,7 +34,7 @@ function SentenceCard({ sentence: s }: { sentence: SentenceWithArticle }) {
   const [pending, start] = useTransition();
 
   return (
-    <li className="rounded-xl border border-line bg-card p-4 sm:p-5">
+    <li className="card p-5 sm:p-6">
       <p className="font-serif text-lg leading-relaxed">{s.text}</p>
 
       {editing ? (
@@ -50,7 +50,7 @@ function SentenceCard({ sentence: s }: { sentence: SentenceWithArticle }) {
               });
             }}
             placeholder="해석이나 메모를 적어두세요"
-            className="min-w-0 flex-1 rounded-lg border border-line bg-paper px-3 py-2 text-sm outline-none focus:border-ink/40"
+            className="field flex-1"
           />
           <button
             type="button"
@@ -61,17 +61,17 @@ function SentenceCard({ sentence: s }: { sentence: SentenceWithArticle }) {
                 setEditing(false);
               })
             }
-            className="rounded-lg bg-ink px-3 py-2 text-sm text-paper disabled:opacity-50"
+            className="btn btn-primary"
           >
             저장
           </button>
         </div>
       ) : (
-        s.note && <p className="mt-2 border-l-2 border-accent pl-3 text-sm text-ink/80">{s.note}</p>
+        s.note && <p className="mt-2 border-l-2 border-muted pl-3 text-sm text-body">{s.note}</p>
       )}
 
       {showGrammar && s.grammar && (
-        <div className="mt-3 rounded-lg border border-line p-3 text-sm sm:p-4">
+        <div className="mt-3 rounded-md bg-paper p-4 text-sm sm:p-5">
           <GrammarView grammar={s.grammar} />
         </div>
       )}
@@ -92,7 +92,7 @@ function SentenceCard({ sentence: s }: { sentence: SentenceWithArticle }) {
               {s.note ? "메모 수정" : "메모"}
             </button>
           )}
-          <button type="button" disabled={pending} onClick={() => start(() => removeSentence(s.id))} className="hover:text-accent">
+          <button type="button" disabled={pending} onClick={() => start(() => removeSentence(s.id))} className="hover:text-error">
             삭제
           </button>
         </span>

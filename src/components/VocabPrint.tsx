@@ -36,7 +36,7 @@ export function VocabPrintButton({ label, title, words, sentences }: Props & { l
       <button
         type="button"
         onClick={() => setPrinting(true)}
-        className="flex shrink-0 items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:border-ink/40 hover:text-ink"
+        className="btn btn-sm btn-secondary gap-1.5"
       >
         <PrinterIcon width={14} height={14} />
         {label}
@@ -51,7 +51,7 @@ function VocabSheet({ title, words, sentences }: Props) {
     <div className="vocab-sheet text-ink">
       <header className="mb-6 border-b-2 border-ink pb-3">
         <p className="text-xs text-muted">단어장</p>
-        <h1 className="mt-1 font-serif text-2xl leading-tight font-semibold wrap-anywhere">{title}</h1>
+        <h1 className="mt-1 headline text-display-sm">{title}</h1>
         <p className="mt-1 text-xs text-muted">
           {[words.length > 0 && `단어 ${words.length}개`, sentences.length > 0 && `문장 ${sentences.length}개`]
             .filter(Boolean)
@@ -73,7 +73,7 @@ function VocabSheet({ title, words, sentences }: Props) {
               <tr key={w.id} className="break-inside-avoid border-b border-line align-top">
                 <td className="py-2 text-xs text-muted">{i + 1}</td>
                 <td className="py-2 pr-4">
-                  <p className="font-serif text-base font-semibold wrap-anywhere">{w.word}</p>
+                  <p className="font-serif text-base font-medium wrap-anywhere">{w.word}</p>
                   {w.phonetic && <p className="text-xs text-muted">{w.phonetic}</p>}
                 </td>
                 <td className="py-2">

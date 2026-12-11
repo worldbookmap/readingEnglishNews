@@ -17,8 +17,8 @@ export function ReadToggle({ articleId, readAt, size = "sm" }: { articleId: stri
 
   const base =
     size === "lg"
-      ? "w-full rounded-2xl px-5 py-4 text-base font-semibold"
-      : "rounded-full px-4 py-1.5 text-sm font-medium";
+      ? "btn h-12 w-full text-base"
+      : "btn";
 
   return (
     <button
@@ -26,9 +26,7 @@ export function ReadToggle({ articleId, readAt, size = "sm" }: { articleId: stri
       onClick={toggle}
       disabled={pending}
       aria-pressed={read}
-      className={`${base} transition-colors disabled:opacity-70 ${
-        read ? "bg-accent text-white hover:opacity-90" : "border border-line bg-card text-ink hover:border-ink/40"
-      }`}
+      className={`${base} ${!read && size === "lg" ? "btn-primary" : "btn-secondary"}`}
     >
       {read ? "✓ 읽었음" : size === "lg" ? "다 읽었어요 · 읽었음으로 표시" : "읽었음으로 표시"}
     </button>

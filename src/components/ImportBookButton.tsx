@@ -21,13 +21,11 @@ export function ImportBookButton({ source, bookId, imported }: { source: PublicS
             if (res?.error) setError(res.error);
           })
         }
-        className={`shrink-0 whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium transition-opacity disabled:opacity-60 ${
-          imported ? "border border-line bg-card text-ink hover:border-ink/40" : "bg-ink text-paper hover:opacity-90"
-        }`}
+        className={`btn btn-secondary ${imported ? "text-muted" : ""}`}
       >
         {pending ? "가져오는 중…" : imported ? "열기" : "가져오기"}
       </button>
-      {error && <p className="text-right text-xs text-accent">{error}</p>}
+      {error && <p className="text-right text-xs text-error">{error}</p>}
     </div>
   );
 }

@@ -42,14 +42,14 @@ function restoreAnchor(a: Anchor) {
 
 function ModeButtons({ current, choose, pending }: { current: TranslationMode; choose: (id: TranslationMode) => void; pending: boolean }) {
   return (
-    <div className={`flex rounded-full border border-line bg-paper p-0.5 text-xs ${pending ? "opacity-60" : ""}`}>
+    <div className={`flex rounded-md border border-line bg-paper p-0.5 text-xs font-medium ${pending ? "opacity-60" : ""}`}>
       {MODES.map((m) => (
         <button
           key={m.id}
           type="button"
           onClick={() => choose(m.id)}
           aria-pressed={current === m.id}
-          className={`rounded-full px-3 py-1 whitespace-nowrap transition-colors ${current === m.id ? "bg-ink text-paper" : "text-muted hover:text-ink"}`}
+          className={`rounded-sm px-3 py-1.5 whitespace-nowrap ${current === m.id ? "bg-card text-ink" : "text-muted"}`}
         >
           {m.label}
         </button>
@@ -120,20 +120,16 @@ export function TranslationToggle({ mode, done, total }: { mode: TranslationMode
           style={{ bottom: "max(1rem, env(safe-area-inset-bottom))" }}
         >
           {open && (
-            <div className="rounded-full shadow-lg">
-              <ModeButtons current={current} choose={choose} pending={pending} />
-            </div>
+            <ModeButtons current={current} choose={choose} pending={pending} />
           )}
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-label="번역 보기 방식 바꾸기"
-            className={`flex h-10 items-center gap-1.5 rounded-full border border-line px-3 text-xs font-medium shadow-lg transition-colors ${
-              open ? "bg-ink text-paper" : "bg-card text-ink"
-            } ${pending ? "opacity-60" : ""}`}
+            className={`btn btn-secondary gap-1.5 px-3 text-xs ${pending ? "opacity-60" : ""}`}
           >
-            <span className="font-serif text-sm" aria-hidden="true">
+            <span className="headline text-sm" aria-hidden="true">
               가
             </span>
             {open ? "닫기" : MODES.find((m) => m.id === current)?.label}

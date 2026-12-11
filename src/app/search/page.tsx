@@ -14,7 +14,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
 
   return (
     <div>
-      <h1 className="mb-6 font-serif text-3xl font-semibold tracking-tight sm:text-4xl">검색</h1>
+      <h1 className="mb-6 headline text-display-md md:text-display-lg">검색</h1>
       <form action="/search" className="mb-8 flex gap-2">
         <input
           name="q"
@@ -22,9 +22,9 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
           defaultValue={q}
           autoFocus={!q}
           placeholder="저장된 기사와 책의 제목·본문에서 찾기"
-          className="min-w-0 flex-1 rounded-full border border-line bg-card px-4 py-2 text-sm outline-none focus:border-ink/40"
+          className="field flex-1"
         />
-        <button type="submit" className="shrink-0 rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper hover:opacity-90">
+        <button type="submit" className="btn btn-primary">
           검색
         </button>
       </form>
@@ -40,7 +40,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
 }
 
 function Empty({ children }: { children: React.ReactNode }) {
-  return <p className="rounded-xl border border-dashed border-line p-6 text-center text-sm text-muted">{children}</p>;
+  return <p className="empty">{children}</p>;
 }
 
 interface Hit {
@@ -83,7 +83,7 @@ async function Results({ q }: { q: string }) {
 
   if (!articles.length) return <Empty>‘{q}’이(가) 들어간 기사나 책이 없어요.</Empty>;
   return (
-    <div className="space-y-12">
+    <div className="space-y-16">
       {books.length > 0 && <Group title="책" articles={books} hits={byArticle} q={q} />}
       {others.length > 0 && <Group title="기사" articles={others} hits={byArticle} q={q} />}
     </div>
@@ -94,9 +94,9 @@ function Group({ title, articles, hits, q }: { title: string; articles: ArticleS
   const total = articles.reduce((n, a) => n + (hits.get(a.id)?.length ?? 0), 0);
   return (
     <section>
-      <h2 className="mb-3 flex items-baseline gap-2 font-serif text-xl font-semibold">
+      <h2 className="mb-3 flex items-baseline gap-2 headline text-display-sm">
         {title}
-        <span className="font-sans text-sm font-normal text-muted">
+        <span className="font-sans text-sm font-normal tracking-normal text-muted">
           {articles.length}
           {title === "책" ? "권" : "편"}
           {total > 0 && ` · ${total}${total >= 300 ? "+" : ""}곳`}
@@ -116,7 +116,7 @@ function Result({ article: a, hits, q }: { article: ArticleSummary; hits: Hit[];
   const base = isBook ? `/books/${a.id}` : `/articles/${a.id}`;
   const qs = (h: Hit) => `${base}?${isBook ? `page=${h.page}&` : ""}block=${h.block}&q=${encodeURIComponent(q)}`;
   return (
-    <li className="rounded-xl border border-line bg-card p-3 sm:p-4">
+    <li className="card p-5 sm:p-6">
       <div className="mb-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
         <span className="font-medium uppercase tracking-wide">{SOURCE_LABELS[a.source]}</span>
         {a.byline && (
@@ -127,14 +127,14 @@ function Result({ article: a, hits, q }: { article: ArticleSummary; hits: Hit[];
         )}
         <ReadStatus article={a} />
       </div>
-      <Link href={base} className="font-serif text-lg leading-snug font-semibold wrap-anywhere hover:underline hover:underline-offset-4">
+      <Link href={base} className="text-title-md wrap-anywhere hover:underline hover:underline-offset-4">
         <Highlight text={a.title} q={q} />
       </Link>
       {hits.length > 0 && (
         <ul className="mt-2 space-y-1.5">
           {hits.slice(0, SNIPPETS_SHOWN).map((h) => (
             <li key={`${h.page}-${h.block}`}>
-              <Link href={qs(h)} className="block rounded-lg px-2 py-1.5 -mx-2 text-sm leading-relaxed text-ink/85 hover:bg-accent-soft">
+              <Link href={qs(h)} className="block rounded-md bg-paper px-3 py-2 text-sm leading-relaxed text-body">
                 {isBook && <span className="mr-2 text-xs text-muted tabular-nums">p.{h.page}</span>}
                 <Highlight text={snippet(h.text, q)} q={q} />
               </Link>
@@ -165,7 +165,7 @@ function Highlight({ text, q }: { text: string; q: string }) {
     <>
       {parts.map((p, i) =>
         i % 2 ? (
-          <mark key={i} className="rounded-sm bg-word-mark px-0.5 text-ink">
+          <mark key={i} className="rounded-xs bg-word-mark px-0.5 text-ink">
             {p}
           </mark>
         ) : (

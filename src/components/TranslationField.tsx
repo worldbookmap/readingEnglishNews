@@ -68,7 +68,7 @@ export function TranslationField({ articleId, source, initial, indent }: { artic
           next?.scrollIntoView({ block: "center", behavior: "smooth" });
         }}
         placeholder="번역 입력"
-        className="block w-full resize-none overflow-hidden rounded-lg border border-line bg-card px-3 py-2 font-sans text-[0.9em] leading-relaxed text-ink outline-none placeholder:text-muted/60 focus:border-accent"
+        className="block w-full resize-none overflow-hidden field font-sans leading-relaxed"
       />
       <p className="mt-1 h-4 text-right font-sans text-[11px] text-muted">
         {status === "saving" ? "저장 중…" : status === "saved" ? "저장됨" : status === "error" ? "저장하지 못했어요 — 다시 시도해주세요" : ""}

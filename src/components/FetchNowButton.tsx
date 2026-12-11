@@ -24,7 +24,7 @@ export function FetchNowButton() {
             }
           })
         }
-        className="rounded-full border border-line bg-card px-4 py-2 text-sm font-medium transition-colors hover:border-ink/40 disabled:opacity-60"
+        className="btn btn-secondary"
       >
         {pending ? "불러오는 중…" : "지금 불러오기"}
       </button>

@@ -22,10 +22,10 @@ export default async function HistoryPage() {
   return (
     <div>
       <div className="mb-8">
-        <p className="text-sm text-muted">
+        <p className="mb-2 text-sm text-muted">
           읽었음 {all.filter((a) => a.read_at).length}편 · 약 {totalWords.toLocaleString()} 단어
         </p>
-        <h1 className="font-serif text-3xl font-semibold tracking-tight sm:text-4xl">읽은 글</h1>
+        <h1 className="headline text-display-md md:text-display-lg">읽은 글</h1>
       </div>
 
       <Section title="다시 읽을 글" count={reread.length} empty="글 오른쪽의 책갈피를 누르면 다시 읽을 글로 여기에 모여요.">
@@ -34,13 +34,13 @@ export default async function HistoryPage() {
         ))}
       </Section>
 
-      <Section title="읽었음" count={read.length} empty="기사 화면에서 '읽었음으로 표시'를 누르면 여기에 모여요." className="mt-12">
+      <Section title="읽었음" count={read.length} empty="기사 화면에서 '읽었음으로 표시'를 누르면 여기에 모여요." className="mt-16">
         {read.map((a) => (
           <Row key={a.id} article={a} />
         ))}
       </Section>
 
-      <Section title="클릭함" count={clicked.length} empty="열어보기만 한 글이 여기에 남아요." className="mt-12">
+      <Section title="클릭함" count={clicked.length} empty="열어보기만 한 글이 여기에 남아요." className="mt-16">
         {clicked.map((a) => (
           <Row key={a.id} article={a} />
         ))}
@@ -75,13 +75,13 @@ function Section({
 }) {
   return (
     <section className={className}>
-      <h2 className="mb-3 text-xs font-semibold uppercase tracking-[0.15em] text-muted">
-        {title} <span className="ml-1 font-normal">{count}</span>
+      <h2 className="mb-5 headline text-display-sm">
+        {title} <span className="ml-1 font-sans text-sm tracking-normal text-muted">{count}</span>
       </h2>
       {count ? (
         <div className="space-y-3">{children}</div>
       ) : (
-        <p className="rounded-xl border border-dashed border-line p-6 text-center text-sm text-muted">{empty}</p>
+        <p className="empty">{empty}</p>
       )}
     </section>
   );

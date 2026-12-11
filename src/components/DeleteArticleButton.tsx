@@ -31,7 +31,7 @@ export function DeleteArticleButton({
       disabled={pending}
       aria-label={`${noun} 삭제`}
       title={`${noun} 삭제`}
-      className="shrink-0 rounded-full border border-line bg-card p-2 text-muted transition-colors hover:border-red-400 hover:text-red-600 disabled:opacity-70"
+      className="btn-icon"
     >
       <TrashIcon />
     </button>

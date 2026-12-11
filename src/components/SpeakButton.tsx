@@ -104,7 +104,7 @@ export function SpeakButton({ text, recordings }: { text: string; recordings?: R
           onClick={() => playOrSpeak(new Audio(), r)}
           aria-label={`${r.accent} 원어민 발음 듣기`}
           title={`${r.accent} 원어민 발음`}
-          className="flex items-center gap-1 rounded-full border border-line px-2 py-0.5 text-xs text-muted transition-colors hover:border-ink/40 hover:text-ink"
+          className="flex items-center gap-1 rounded-full border border-line px-2.5 py-0.5 text-xs text-muted"
         >
           <VolumeIcon width={13} height={13} />
           {r.accent}
@@ -144,7 +144,7 @@ export function VoicePicker({ className = "" }: { className?: string }) {
       onChange={(e) => choose(e.target.value)}
       aria-label="기계 음성 선택"
       title="원어민 녹음이 없을 때 읽어줄 기계 음성"
-      className={`max-w-48 truncate rounded-full border border-line bg-card px-3 py-2 text-sm ${className}`}
+      className={`field max-w-48 truncate px-3 ${className}`}
     >
       <option value="">기계 음성: 기본</option>
       {list.split("\n").map((line) => {

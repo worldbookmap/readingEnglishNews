@@ -37,11 +37,11 @@ export function ArticleCard({
   return (
     <Link
       href={isBook ? `/books/${article.id}` : `/articles/${article.id}`}
-      className="group flex gap-4 rounded-xl border border-line bg-card p-3 transition-colors hover:border-ink/30 sm:p-4"
+      className="card group flex gap-4 p-5 sm:p-6"
     >
       {isBook && <BookCover src={article.image_url} title={article.title} className="h-24 w-16" />}
       {showRank && (
-        <span className="w-6 shrink-0 pt-0.5 text-right font-serif text-2xl font-semibold text-accent tabular-nums">
+        <span className="headline w-6 shrink-0 text-display-sm lining-nums tabular-nums">
           {article.popular_rank}
         </span>
       )}
@@ -52,12 +52,12 @@ export function ArticleCard({
           <span>{lengthLabel(article)}</span>
           <ReadStatus article={article} />
           {translation && translation.done > 0 && (
-            <span className="rounded-full border border-line px-2 py-0.5 text-[11px] text-muted tabular-nums">
+            <span className="badge tabular-nums">
               번역 {Math.floor((translation.done / translation.total) * 100)}%
             </span>
           )}
         </div>
-        <h3 className="font-serif text-lg leading-snug font-semibold wrap-anywhere group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
+        <h3 className="text-title-md wrap-anywhere group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
           {article.title}
         </h3>
         {isBook && article.byline && <p className="mt-0.5 text-sm text-muted">{article.byline}</p>}
@@ -68,7 +68,7 @@ export function ArticleCard({
             ))}
           </div>
         )}
-        {article.excerpt && <p className="mt-1 line-clamp-2 text-sm text-muted">{article.excerpt}</p>}
+        {article.excerpt && <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-body">{article.excerpt}</p>}
       </div>
       {!isBook && article.image_url && (
         // eslint-disable-next-line @next/next/no-img-element
@@ -76,7 +76,7 @@ export function ArticleCard({
           src={article.image_url}
           alt=""
           loading="lazy"
-          className="hidden h-20 w-28 shrink-0 rounded-lg object-cover sm:block"
+          className="hidden h-20 w-28 shrink-0 rounded-md object-cover sm:block"
         />
       )}
     </Link>
@@ -86,16 +86,14 @@ export function ArticleCard({
 export function ReadStatus({ article }: { article: ArticleSummary }) {
   if (article.read_at) {
     return (
-      <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-medium text-accent">
-        읽었음 {formatDate(article.read_at)}
+      <span className="badge">
+        ✓ 읽었음 {formatDate(article.read_at)}
       </span>
     );
   }
   if (article.last_opened_at) {
     return (
-      <span className="rounded-full border border-line px-2 py-0.5 text-[11px] text-muted">
-        클릭함 {formatDate(article.last_opened_at)}
-      </span>
+      <span>클릭함 {formatDate(article.last_opened_at)}</span>
     );
   }
   return null;

@@ -25,8 +25,8 @@ export default async function WordsPage({ searchParams }: PageProps<"/words">) {
   return (
     <div>
       <div className="mb-6">
-        <h1 className="font-serif text-3xl font-semibold tracking-tight sm:text-4xl">단어 · 문장</h1>
-        <div className="mt-3 inline-flex rounded-full border border-line bg-card p-1">
+        <h1 className="headline text-display-md md:text-display-lg">단어 · 문장</h1>
+        <div className="mt-5 flex gap-1">
           {tabs.map((t) => (
             <Link
               key={t.id}
@@ -34,11 +34,9 @@ export default async function WordsPage({ searchParams }: PageProps<"/words">) {
               replace
               scroll={false}
               aria-current={tab === t.id ? "page" : undefined}
-              className={`rounded-full px-4 py-1.5 text-sm transition-colors ${
-                tab === t.id ? "bg-ink text-paper" : "text-muted hover:text-ink"
-              }`}
+              className="tab"
             >
-              {t.label} <span className="tabular-nums opacity-70">{t.count}</span>
+              {t.label} <span className="font-normal text-muted tabular-nums">{t.count}</span>
             </Link>
           ))}
         </div>

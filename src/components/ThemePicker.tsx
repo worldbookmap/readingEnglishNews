@@ -28,16 +28,16 @@ function applyTheme(id: string) {
 
 // A swatch sets data-theme on itself, so it shows that palette whatever the page is using.
 function Swatch({ id }: { id: string }) {
-  const box = "flex h-10 items-center justify-center bg-paper font-serif text-sm text-ink";
+  const box = "flex h-10 items-center justify-center bg-paper font-display text-base font-medium text-ink";
   if (id) {
     return (
-      <span data-theme={id} className={`${box} w-full rounded-lg border border-line`}>
+      <span data-theme={id} className={`${box} w-full rounded-sm border border-line`}>
         Aa
       </span>
     );
   }
   return (
-    <span className="flex w-full overflow-hidden rounded-lg border border-line">
+    <span className="flex w-full overflow-hidden rounded-sm border border-line">
       <span data-theme="cream" className={`${box} flex-1`}>
         A
       </span>
@@ -85,20 +85,20 @@ export function ThemePicker() {
         aria-expanded={open}
         aria-label="바탕색 선택"
         title="바탕색 선택"
-        className="rounded-full p-2 text-muted transition-colors hover:text-ink"
+        className="btn-icon"
       >
         <PaletteIcon />
       </button>
       {open && (
-        <div className="absolute right-2 top-full z-40 mt-1 grid w-64 grid-cols-4 gap-2 rounded-2xl border border-line bg-card p-3 shadow-lg sm:right-4">
+        <div className="absolute right-4 top-full z-40 mt-1 grid w-64 grid-cols-4 gap-2 rounded-lg border border-line bg-paper p-3 sm:right-6">
           {THEMES.map((t) => (
             <button
               key={t.id}
               type="button"
               onClick={() => choose(t.id)}
               aria-pressed={theme === t.id}
-              className={`flex flex-col items-center gap-1 rounded-xl p-1 text-xs ring-2 transition-colors ${
-                theme === t.id ? "text-ink ring-accent" : "text-muted ring-transparent hover:text-ink"
+              className={`flex flex-col items-center gap-1 rounded-md p-1 text-xs ring-2 ${
+                theme === t.id ? "text-ink ring-accent" : "text-muted ring-transparent"
               }`}
             >
               <Swatch id={t.id} />

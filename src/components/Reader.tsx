@@ -151,7 +151,7 @@ export function Reader({ articleId, title, page, blocks, translations, translati
 
   return (
     <>
-      <div ref={containerRef} onClick={onClick} className="reader font-serif text-[1.15rem] leading-[1.85] sm:text-[1.2rem]">
+      <div ref={containerRef} onClick={onClick} className="reader font-serif text-body text-[1.15rem] leading-[1.85] sm:text-[1.2rem]">
         <Body
           articleId={articleId}
           blocks={blocks}
@@ -249,8 +249,8 @@ export function Reader({ articleId, title, page, blocks, translations, translati
         )}
 
         {toast && (
-          <div className="pointer-events-none fixed inset-x-0 top-16 z-50 flex justify-center px-4">
-            <div className="rounded-full bg-ink px-4 py-2 text-sm text-paper shadow-lg">{toast}</div>
+          <div className="pointer-events-none fixed inset-x-0 top-20 z-50 flex justify-center px-4">
+            <div data-theme="panel" className="rounded-md border border-line px-5 py-3 text-sm">{toast}</div>
           </div>
         )}
       </div>
@@ -337,20 +337,20 @@ const Body = memo(function Body({
         let el: ReactNode;
         if (b.type === "h")
           el = (
-            <h2 key={i} data-block={i} {...ko} className="mt-10 mb-4 text-[1.35rem] leading-snug font-semibold">
+            <h2 key={i} data-block={i} {...ko} className="headline mt-12 mb-4 text-display-sm text-ink">
               {content}
             </h2>
           );
         else if (b.type === "quote")
           el = (
-            <blockquote key={i} data-block={i} {...ko} className="my-6 border-l-2 border-accent pl-5 italic text-ink/85">
+            <blockquote key={i} data-block={i} {...ko} className="my-6 border-l-2 border-accent pl-5 italic">
               {content}
             </blockquote>
           );
         else if (b.type === "li")
           el = (
             <p key={i} data-block={i} {...ko} className="my-3 pl-5 -indent-4">
-              <span className="mr-2 text-accent">•</span>
+              <span className="mr-2 text-muted">•</span>
               {content}
             </p>
           );
@@ -374,7 +374,7 @@ const Body = memo(function Body({
             <p
               lang="ko"
               data-mdtr-skip=""
-              className={`-mt-2 mb-6 border-l-2 border-line pl-3 font-sans text-[0.9em] leading-relaxed whitespace-pre-line text-ink/70 ${
+              className={`-mt-2 mb-6 border-l-2 border-line pl-3 font-sans text-[0.9em] leading-relaxed whitespace-pre-line text-muted ${
                 b.type === "li" || b.type === "quote" ? "ml-5" : ""
               }`}
             >
@@ -497,11 +497,11 @@ function WordPopover({
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 flex justify-center px-3 pb-3 sm:pb-6" role="dialog" aria-label={`${kind} ${active.word}`}>
-      <div className="w-full max-w-xl rounded-2xl border border-line bg-card p-5 shadow-2xl">
+      <div data-theme="panel" className="w-full max-w-xl rounded-lg border border-line p-5 sm:p-6">
         <div className="flex items-start justify-between gap-3">
           <div>
             <div className="flex flex-wrap items-baseline gap-x-3">
-              <span className="font-serif text-2xl font-semibold">{active.word}</span>
+              <span className="headline text-display-sm">{active.word}</span>
               {def?.phonetic && <span className="text-sm text-muted">{def.phonetic}</span>}
               <SpeakButton text={active.word} recordings={def?.recordings ?? []} />
             </div>
@@ -523,7 +523,7 @@ function WordPopover({
           ))}
         </div>
 
-        <p className="mt-3 line-clamp-3 rounded-lg bg-paper px-3 py-2 font-serif text-sm leading-relaxed text-ink/80">
+        <p className="mt-3 line-clamp-3 rounded-md bg-card px-4 py-3 font-serif text-sm leading-relaxed text-body">
           {active.sentence}
         </p>
 
@@ -535,7 +535,7 @@ function WordPopover({
               if (e.key === "Enter" && savedWord && noteChanged && !pending) run(() => onUpdateNote(note));
             }}
             placeholder="메모 (뜻, 쓰임새 등)"
-            className="min-w-0 flex-1 rounded-lg border border-line bg-paper px-3 py-2 text-sm outline-none focus:border-ink/40"
+            className="field flex-1"
           />
           {savedWord && noteChanged && (
             <button type="button" disabled={pending} onClick={() => run(() => onUpdateNote(note))} className={btn("secondary")}>
@@ -571,7 +571,7 @@ function WordPopover({
           <a href={playphraseUrl(active.word)} target="_blank" rel="noreferrer" className={btn("ghost")}>
             PlayPhrase ↗
           </a>
-          <VoicePicker className="py-1.5 text-xs text-muted" />
+          <VoicePicker className="text-sm" />
         </div>
       </div>
     </div>
@@ -605,8 +605,8 @@ function SelectionBar({
       onPointerUp={release}
       onPointerCancel={release}
     >
-      <div className="flex w-full max-w-xl flex-col gap-3 rounded-2xl border border-line bg-card p-3 pl-4 shadow-2xl sm:flex-row sm:items-center">
-        <p className="line-clamp-2 min-w-0 flex-1 font-serif text-sm text-ink/80">{text}</p>
+      <div data-theme="panel" className="flex w-full max-w-xl flex-col gap-3 rounded-lg border border-line p-3 pl-5 sm:flex-row sm:items-center">
+        <p className="line-clamp-2 min-w-0 flex-1 font-serif text-sm text-body">{text}</p>
         <div className="flex shrink-0 flex-wrap justify-end gap-2">
           <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={onAnalyze} className={btn("secondary")}>
             문법 분석
@@ -662,7 +662,7 @@ function GrammarPanel({
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 flex justify-center px-3 pb-3 sm:pb-6" role="dialog" aria-label="문법 분석">
-      <div className="flex max-h-[75vh] w-full max-w-xl flex-col rounded-2xl border border-line bg-card p-5 shadow-2xl">
+      <div data-theme="panel" className="flex max-h-[75vh] w-full max-w-xl flex-col rounded-lg border border-line p-5 sm:p-6">
         <div className="flex items-start justify-between gap-3">
           <p className="line-clamp-3 font-serif text-[0.95rem] leading-relaxed">{text}</p>
           <button type="button" onClick={onClose} className="-m-2 p-2 text-muted hover:text-ink" aria-label="닫기">
@@ -722,15 +722,15 @@ function SavedSummary({
 
   if (!allWords.length && !allSentences.length) {
     return (
-      <p className="mt-16 rounded-xl border border-dashed border-line p-5 text-center text-sm text-muted">
+      <p className="empty mt-16">
         단어를 누르면 뜻을 보고 단어장에 저장할 수 있어요. 구동사처럼 여러 단어로 된 표현은 드래그해서 선택한 뒤 &lsquo;표현 뜻 보기&rsquo;를 누르세요. 문장은 단어를 누른 뒤 &lsquo;이 문장 저장&rsquo;을 누르거나, 드래그해서 선택하면 저장할 수 있어요. 드래그한 문장은 &lsquo;문법 분석&rsquo;으로 구조와 해석을 볼 수 있어요.
       </p>
     );
   }
   return (
-    <section className="mt-16 rounded-2xl border border-line bg-card p-5">
+    <section className="card mt-16 p-5 sm:p-8">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-        <h2 className="text-xs font-semibold uppercase tracking-[0.15em] text-muted">
+        <h2 className="label">
           {page === undefined ? "이 글에서 저장한 것" : "이 페이지에서 저장한 것"}
         </h2>
         {page === undefined ? (
@@ -755,7 +755,7 @@ function SavedSummary({
       {sentences.length > 0 && (
         <ul className="mt-4 space-y-2">
           {sentences.map((s) => (
-            <li key={s.id} className="rounded-lg bg-sentence-mark px-3 py-2 font-serif text-sm leading-relaxed">
+            <li key={s.id} className="rounded-md bg-sentence-mark px-4 py-2 font-serif text-sm leading-relaxed">
               {s.text}
             </li>
           ))}
@@ -766,9 +766,6 @@ function SavedSummary({
 }
 
 function btn(kind: "primary" | "secondary" | "ghost") {
-  const base = "rounded-full px-4 py-2 text-sm font-medium transition-colors disabled:opacity-50 whitespace-nowrap";
-  if (kind === "primary") return `${base} bg-accent text-white hover:opacity-90`;
-  if (kind === "secondary") return `${base} border border-line hover:border-ink/40`;
-  return `${base} text-muted hover:text-ink`;
+  return { primary: "btn btn-primary", secondary: "btn btn-secondary", ghost: "btn btn-text" }[kind];
 }
 
